@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ex12 4B455009｜商品訂購單</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #f5f3ef;
+      color: #303b35;
+    }
+
+    header {
+      text-align: center;
+      padding: 38px 20px 28px;
+      background: #e5eee7;
+    }
+
+    .top-icon {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      margin: 5px 0;
+      font-size: 30px;
+      letter-spacing: 3px;
+    }
+
+    header p {
+      margin: 10px 0 0;
+      color: #68776d;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      width: min(940px, 94%);
+      margin: 35px auto 45px;
+      padding: 28px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 28px rgba(45, 60, 50, 0.09);
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 0 0 22px;
+      font-size: 23px;
+    }
+
+    .section-title span {
+      color: #829b88;
+      margin-right: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      border: 1px solid #d5ded7;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #d5ded7;
+      padding: 14px 10px;
+    }
+
+    th {
+      background: #718c78;
+      color: white;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f7faf7;
+    }
+
+    tbody tr:hover {
+      background: #edf4ee;
+    }
+
+    .product-name {
+      font-weight: 700;
+      color: #35483a;
+    }
+
+    .product-desc {
+      display: block;
+      margin-top: 5px;
+      color: #87938a;
+      font-size: 12px;
+      font-weight: normal;
+    }
+
+    .product-img {
+      width: 112px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin: auto;
+      background: #edf0eb;
+    }
+
+    .price, .subtotal {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    input[type="number"] {
+      width: 82px;
+      padding: 8px 5px;
+      border: 1px solid #bdcabe;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 16px;
+      color: #34483a;
+    }
+
+    input[type="number"]:focus {
+      outline: 2px solid #a9c1ad;
+      border-color: #718c78;
+    }
+
+    tfoot td {
+      background: #edf4ee;
+      font-weight: bold;
+      font-size: 17px;
+    }
+
+    .total-label {
+      text-align: right;
+      padding-right: 25px;
+    }
+
+    #total {
+      color: #bd704e;
+      font-size: 23px;
+    }
+
+    .submit-area {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    button[type="submit"] {
+      border: none;
+      border-radius: 12px;
+      padding: 15px 48px;
+      background: #d58a68;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #b96f50;
+      transition: 0.2s;
+    }
+
+    button[type="submit"]:hover {
+      background: #c87958;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #a96145;
+    }
+
+    .notice {
+      text-align: center;
+      color: #89948b;
+      font-size: 13px;
+      margin-top: 17px;
+    }
+
+    footer {
+      background: #34483b;
+      color: #f4f5ef;
+      text-align: center;
+      padding: 22px 15px;
+      line-height: 1.8;
+      letter-spacing: 1px;
+    }
+
+    footer .footer-icon {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        padding: 14px;
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 620px;
+      }
+
+      header h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>服裝販賣鋪</h1>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title"><span>🛒</span>商品訂購表單</h2>
+
+    <form onsubmit="submitOrder(event)">
+      <table>
+        <thead>
+          <tr>
+            <th>品名</th>
+            <th>商品圖片</th>
+            <th>單價</th>
+            <th>數量</th>
+            <th>小計</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+    <tr>
+      <td>
+        <span class="product-name">帽子</span>
+        <span class="product-desc">Cap</span>
+      </td>
+      <td>
+        <img class="product-img"
+          src="images/cap.jpg"
+          alt="帽子">
+      </td>
+      <td class="price">$<span id="p1">250</span></td>
+      <td>
+        <input id="q1" name="q1" type="number"
+          min="0" max="999" value="0" oninput="calc()">
+      </td>
+      <td class="subtotal">$<span id="s1">0</span></td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="product-name">衣服</span>
+        <span class="product-desc">T-shirt</span>
+      </td>
+      <td>
+        <img class="product-img"
+          src="images/shirt.jpg"
+          alt="衣服">
+      </td>
+      <td class="price">$<span id="p2">590</span></td>
+      <td>
+        <input id="q2" name="q2" type="number"
+          min="0" max="999" value="0" oninput="calc()">
+      </td>
+      <td class="subtotal">$<span id="s2">0</span></td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="product-name">褲子</span>
+        <span class="product-desc">Pants</span>
+      </td>
+      <td>
+        <img class="product-img"
+          src="images/Pants.jpg"
+          alt="褲子">
+      </td>
+      <td class="price">$<span id="p3">1080</span></td>
+      <td>
+        <input id="q3" name="q3" type="number"
+          min="0" max="999" value="0" oninput="calc()">
+      </td>
+      <td class="subtotal">$<span id="s3">0</span></td>
+    </tr>
+        </tbody>
+
+        <tfoot>
+          <tr>
+            <td class="total-label" colspan="4">🧾 訂單合計</td>
+            <td>$<span id="total">0</span></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="submit-area">
+        <button type="submit">✦ 存檔送出 ✦</button>
+      </div>
+      <p class="notice">請確認商品數量與訂購金額後，再按下送出。</p>
+    </form>
+  </main>
+
+  <footer>
+    <div class="footer-icon"> 感謝您的選購 </div>
+    學號：4B455009　｜　姓名：張閎信
+  </footer>
+
+  <script>
+    function calc() {
+      let total = 0;
+
+      for (let i = 1; i <= 3; i++) {
+        let price = Number(document.getElementById("p" + i).innerText.replace(",", ""));
+        let quantityInput = document.getElementById("q" + i);
+        let quantity = Number(quantityInput.value);
+
+        // 限制數量在 0 到 999 之間
+        if (quantityInput.value === "" || quantity < 0) {
+          quantity = 0;
+        }
+        if (quantity > 999) {
+          quantity = 999;
+        }
+        quantityInput.value = quantity;
+
+        let subtotal = price * quantity;
+        document.getElementById("s" + i).innerText = subtotal.toLocaleString("en-US");
+        total += subtotal;
+      }
+
+      document.getElementById("total").innerText = total.toLocaleString("en-US");
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      calc();
+      alert("訂購表單已送出！\\n訂單合計：$" + document.getElementById("total").innerText);
+    }
+  </script>
+</body>
+</html>
